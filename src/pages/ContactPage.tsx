@@ -5,18 +5,19 @@ import { useSeo } from '@/src/hooks/useSeo';
 import type { ContactMessageDraft } from '@/src/types/content';
 
 export function ContactPage() {
-  const jsonLd = useMemo(
-    () => [
+  const jsonLd = useMemo(() => {
+    const origin = DEFAULT_SITE_URL.replace(/\/+$/, '');
+    return [
       {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         name: `Contact ${SITE_NAME}`,
-        url: `${DEFAULT_SITE_URL}/contact`,
+        url: `${origin}/contact`,
         inLanguage: 'en',
         mainEntity: {
           '@type': 'Organization',
           name: SITE_NAME,
-          url: `${DEFAULT_SITE_URL}/`,
+          url: `${origin}/`,
           email: CONTACT_EMAIL,
         },
       },
@@ -24,13 +25,12 @@ export function ContactPage() {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${DEFAULT_SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${DEFAULT_SITE_URL}/contact` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${origin}/contact` },
         ],
       },
-    ],
-    []
-  );
+    ];
+  }, []);
 
   useSeo({
     title: 'Contact Us | Online Money Guide',

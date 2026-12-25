@@ -10,11 +10,11 @@ export const SITE_DEFAULT_DESCRIPTION =
  * and Vercel) without requiring any environment variables.
  * Update these constants when connecting your own custom domain or email inbox.
  */
-export const DEFAULT_SITE_URL = 'https://onlinemoneyguide.vercel.app';
+export const DEFAULT_SITE_URL = 'https://online-money-guide-tq8t.vercel.app/';
 export const SITE_URL =
   typeof window !== 'undefined' && window.location.origin
     ? window.location.origin.replace(/\/+$/, '')
-    : DEFAULT_SITE_URL;
+    : DEFAULT_SITE_URL.replace(/\/+$/, '');
 
 export const CONTACT_EMAIL = 'editorial@onlinemoneyguide.example';
 

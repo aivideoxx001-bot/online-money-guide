@@ -8,31 +8,31 @@ interface AboutPageProps {
 }
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
-  const jsonLd = useMemo(
-    () => [
+  const jsonLd = useMemo(() => {
+    const origin = DEFAULT_SITE_URL.replace(/\/+$/, '');
+    return [
       {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
         name: `About ${SITE_NAME}`,
-        url: `${DEFAULT_SITE_URL}/about`,
+        url: `${origin}/about`,
         inLanguage: 'en',
         mainEntity: {
           '@type': 'Organization',
           name: SITE_NAME,
-          url: `${DEFAULT_SITE_URL}/`,
+          url: `${origin}/`,
         },
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${DEFAULT_SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'About Us', item: `${DEFAULT_SITE_URL}/about` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'About Us', item: `${origin}/about` },
         ],
       },
-    ],
-    []
-  );
+    ];
+  }, []);
 
   useSeo({
     title: 'About Us & Editorial Standards | Online Money Guide',
