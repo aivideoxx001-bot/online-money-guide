@@ -1,0 +1,6 @@
+{
+  "name": "ONLINE MONEY GUIDE",
+  "description": "Explore legitimate online earning opportunities, mobile apps, Telegram guides, crypto airdrop basics, and practical digital business tutorials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

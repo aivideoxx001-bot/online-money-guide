@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the Sitemap URL below to your live custom domain after deploying to Vercel.
+Sitemap: https://onlinemoneyguide.vercel.app/sitemap.xml
